@@ -4,10 +4,13 @@
         PARCOURS ||--|{ ETAPE : contient
         TYPE_RDV ||--o{ ETAPE : definit
         COMPETENCE ||--o{ TYPE_RDV : requise
-        ETAPE ||--o| RENDEZ_VOUS : planifiee
+        PLANNING ||--o{ RENDEZ_VOUS : regroupe
+        ETAPE ||--o{ RENDEZ_VOUS : planifiee
         PRATICIEN ||--o{ RENDEZ_VOUS : assure
         SALLE ||--o{ RENDEZ_VOUS : accueille
         EQUIPEMENT o|--o{ RENDEZ_VOUS : mobilise
+        PRATICIEN ||--o{ PRATICIEN_COMPETENCE : possede
+        COMPETENCE ||--o{ PRATICIEN_COMPETENCE : maitrisee
         TYPE_RDV ||--o{ TYPE_RDV_SALLE : compatibilite
         SALLE ||--o{ TYPE_RDV_SALLE : compatibilite
         TYPE_RDV ||--o{ TYPE_RDV_EQUIPEMENT : besoin

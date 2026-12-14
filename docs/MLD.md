@@ -17,16 +17,18 @@
 - DISPONIBILITE_PRATICIEN(**id_disponibilite**, id_praticien FK, debut, fin).
 - DISPONIBILITE_SALLE(**id_disponibilite**, id_salle FK, debut, fin).
 - DISPONIBILITE_EQUIPEMENT(**id_disponibilite**, id_equipement FK, debut, fin).
-- RENDEZ_VOUS(**id_rdv**, id_etape FK UNIQUE, id_praticien FK, id_salle FK, id_equipement FK NULL, date_rdv, heure_debut, heure_fin).
-- PRATICIEN_COMPETENCE(id_praticien FK, id_competence FK).
+- PLANNING(**id_planning**, nom).
+- RENDEZ_VOUS(**id_rdv**, id_planning FK, id_etape FK, id_praticien FK, id_salle FK, id_equipement FK NULL, date_rdv, heure_debut, heure_fin) — UNIQUE(id_etape, id_planning).
+- PRATICIEN_COMPETENCE(**id_praticien** FK, **id_competence** FK).
 - UTILISATEUR(**id_utilisateur**, login UNIQUE, mot_de_passe_hash, role, id_patient FK UNIQUE NULL, id_praticien FK UNIQUE NULL).
 ## Règles
 - Un patient possède au plus un parcours ; un parcours contient une ou plusieurs étapes.
 - Chaque étape correspond à un type de rendez-vous.
 - Un type de rendez-vous stocke sa durée, ses besoins et une compétence requise.
-- La spécialité VARCHAR du praticien doit correspondre au libellé de la compétence requise.
+- Un praticien peut avoir plusieurs compétences (PRATICIEN_COMPETENCE) ; il doit posséder la compétence requise par le type de rendez-vous.
 - Les salles compatibles sont définies par TYPE_RDV_SALLE.
 - Les catégories d'équipements requises sont définies par TYPE_RDV_EQUIPEMENT.
+- Un planning regroupe des rendez-vous ; une étape est planifiée au plus une fois par planning.
 - Un rendez-vous affecte une étape, un praticien et une salle ; l'équipement est facultatif.
 - La date et les heures sont directement stockées dans RENDEZ_VOUS.
 - Aucun nom, prénom ou date de naissance n'est enregistré pour les patients.
